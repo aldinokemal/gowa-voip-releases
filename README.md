@@ -19,8 +19,9 @@ A clean container can start voice without a separate plugin download.
 For browser calling use gowa-ui v1.16.0 or later over HTTPS or localhost.
 
 On a native installation GOWA checks its local cache, downloads its pinned
-version when necessary and validates the target, SHA-256 and Ed25519 signature before launching. Keep the storage
-directory persistent and executable. The default setting is off.
+version when necessary and validates the target, SHA-256 and Ed25519 signature
+before launching. Keep the storage directory persistent and executable.
+The default setting is off.
 
 For an offline installation, download all three matching files below.
 Keep them together. Set `WHATSAPP_VOIP_PLUGIN_PATH` to the binary path
@@ -44,9 +45,23 @@ Verify `results.voip.available` in `GET /app/info`. Calls need direct relay
 access. Proxy-routed devices keep ordinary WhatsApp functionality.
 Audio recording requires the agreement of everyone on the call.
 
+## Refresh an existing v0.1.0 installation
+
+The v0.1.0 assets were rebuilt with Go 1.27.5 and Garble v0.18.0 on
+13 December 2026. Only the voice worker uses Garble. IPC protocol 1,
+the public verification key and the release tag are unchanged.
+The latest binaries and checksums replace the original release assets.
+
+If the first bundle is already cached, a restart can reuse it. Download a
+complete matching binary, manifest and signature into a separate directory.
+Set `WHATSAPP_VOIP_PLUGIN_PATH` to the new executable and restart between
+calls. Do not mix old and new files. Rebuild earlier Docker images without
+reusing cached plugin layers. The account stays paired.
+
 ## Verification
 
-GOWA verifies the manifest and binary automatically. For an independent
+Garble can make `go version -m` report `unknown`. GOWA verifies the signed
+manifest and binary, then checks the worker handshake. For an independent
 check, obtain the public key from a trusted copy of GOWA and compare it to
 this Ed25519 verification key. Save the PEM block as `voice-public.pem`.
 
