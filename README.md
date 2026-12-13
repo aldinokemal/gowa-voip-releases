@@ -45,25 +45,12 @@ Verify `results.voip.available` in `GET /app/info`. Calls need direct relay
 access. Proxy-routed devices keep ordinary WhatsApp functionality.
 Audio recording requires the agreement of everyone on the call.
 
-## Refresh an existing v0.1.0 installation
-
-The v0.1.0 assets were rebuilt with Go 1.27.5 and Garble v0.18.0 on
-13 December 2026. Only the voice worker uses Garble. IPC protocol 1,
-the public verification key and the release tag are unchanged.
-The latest binaries and checksums replace the original release assets.
-
-If the first bundle is already cached, a restart can reuse it. Download a
-complete matching binary, manifest and signature into a separate directory.
-Set `WHATSAPP_VOIP_PLUGIN_PATH` to the new executable and restart between
-calls. Do not mix old and new files. Rebuild earlier Docker images without
-reusing cached plugin layers. The account stays paired.
-
 ## Verification
 
-Garble can make `go version -m` report `unknown`. GOWA verifies the signed
-manifest and binary, then checks the worker handshake. For an independent
-check, obtain the public key from a trusted copy of GOWA and compare it to
-this Ed25519 verification key. Save the PEM block as `voice-public.pem`.
+GOWA verifies the signed manifest and binary, then checks the worker
+handshake. For an independent check, obtain the public key from a trusted
+copy of GOWA and compare it to this Ed25519 verification key. Save the PEM
+block as `voice-public.pem`.
 
 ```text
 -----BEGIN PUBLIC KEY-----
