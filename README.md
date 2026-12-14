@@ -10,6 +10,21 @@ hosts implementing voice protocol **1**. The server and dashboard have their
 own release schedules. Verify the [v0.1.0 files](https://github.com/aldinokemal/gowa-voip-releases/releases/tag/v0.1.0)
 with the Ed25519 public key below.
 
+## Antivirus alerts for v0.1.0
+
+Some antivirus engines flagged the published workers, including Microsoft
+on Windows. See the [per-platform VirusTotal reports](https://github.com/aldinokemal/gowa-voip-releases/releases/tag/v0.1.0)
+in the release notes.
+
+We used Garble to obfuscate the v0.1.0 workers. [Garble issue #866](https://github.com/burrowers/garble/issues/866)
+describes similar alerts for a simple Go program. The cause of the GOWA
+alerts remains unconfirmed.
+
+If your antivirus blocks the worker, leave voice disabled and keep your
+antivirus protection on. [Verify the signature and checksum](#verification)
+to confirm the file matches the release. If they match and the alert persists,
+report the detection name and file hash to your antivirus vendor.
+
 ## Installation
 
 Enable `WHATSAPP_VOIP_ENABLED=true` and restart the REST server.
