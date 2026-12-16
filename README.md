@@ -1,13 +1,14 @@
-# GOWA voice plugin
+# GOWA voice and video plugin
 
 Free, optional direct WhatsApp calling for GOWA, including self-built and
 modified hosts that implement the same protocol. No account registration,
 license key or activation server is required. The plugin uses the existing
 paired GOWA device and runs in the same container or on the same computer.
 
-This repository distributes binaries for GOWA v10.2.0 and other compatible
-hosts implementing voice protocol **1**. The server and dashboard have their
-own release schedules. Verify the [v0.1.0 files](https://github.com/aldinokemal/gowa-voip-releases/releases/tag/v0.1.0)
+GOWA v10.6.0 uses plugin v0.2.0 with protocol **1**. The worker adds
+experimental one-to-one video and supports negotiated Opus audio. MLow
+remains the default. Older hosts can keep using voice with the same protocol.
+Verify the [release files](https://github.com/aldinokemal/gowa-voip-releases/releases)
 with the Ed25519 public key below.
 
 ## Antivirus alerts for v0.1.0
@@ -28,10 +29,15 @@ report the detection name and file hash to your antivirus vendor.
 ## Installation
 
 Enable `WHATSAPP_VOIP_ENABLED=true` and restart the REST server.
-The GOWA v10.2.0 Docker build includes the signed plugin for Linux
+The GOWA v10.6.0 Docker build includes the signed plugin for Linux
 amd64, arm64 and ARMv7 under `/opt/gowa-voip`, outside the storage volume.
 A clean container can start voice without a separate plugin download.
-For browser calling use gowa-ui v1.16.0 or later over HTTPS or localhost.
+For browser voice calls use gowa-ui v1.16.0 or later over HTTPS or localhost.
+For video use gowa-ui v1.19.0 or later, a browser with H.264 WebCodecs support
+and a server reporting `results.video_calls` in `GET /app/info`. See the
+[call guide](https://docs.gowaoss.dev/examples/voice-calls) for WebSocket setup.
+If your server still uses a cached v0.1.0 worker, follow the installation
+instructions below to select a signed v0.2.0 worker and restart.
 
 On a native installation GOWA checks its local cache, downloads its pinned
 version when necessary and validates the target, SHA-256 and Ed25519 signature
@@ -98,6 +104,6 @@ shasum -a 256 "$file"
 
 The worker includes adapted Meowcaller code and uses MLow runtime tables
 from the WhatsApp Rust project. See [the third-party notices](THIRD_PARTY_NOTICES.txt)
-for attribution, including the Opus/SMPL reference. Third-party components
+for attribution, including gopus and the Opus/SMPL reference. Third-party components
 retain their respective license terms. GOWA is an independent project
 and is not endorsed by Meta or WhatsApp.
