@@ -5,9 +5,11 @@ modified hosts that implement the same protocol. No account registration,
 license key or activation server is required. The plugin uses the existing
 paired GOWA device and runs in the same container or on the same computer.
 
-GOWA v10.6.0 uses plugin v0.2.0 with protocol **1**. The worker adds
-experimental one-to-one video and supports negotiated Opus audio. MLow
-remains the default. Older hosts can keep using voice with the same protocol.
+Plugin v0.2.1 uses protocol **1**. It fixes a spike in CPU use when speech
+gives way to silence and reports media counters and call end reasons to
+compatible hosts. One-to-one video remains experimental. MLow is the
+default audio codec. The worker also supports negotiated Opus audio.
+Older hosts can keep using voice with the same protocol.
 Verify the [release files](https://github.com/aldinokemal/gowa-voip-releases/releases)
 with the Ed25519 public key below.
 
@@ -29,15 +31,15 @@ report the detection name and file hash to your antivirus vendor.
 ## Installation
 
 Enable `WHATSAPP_VOIP_ENABLED=true` and restart the REST server.
-The GOWA v10.6.0 Docker build includes the signed plugin for Linux
+The GOWA v10.11.1 Docker build includes the signed v0.2.1 plugin for Linux
 amd64, arm64 and ARMv7 under `/opt/gowa-voip`, outside the storage volume.
 A clean container can start voice without a separate plugin download.
 For browser voice calls use gowa-ui v1.16.0 or later over HTTPS or localhost.
 For video use gowa-ui v1.19.0 or later, a browser with H.264 WebCodecs support
 and a server reporting `results.video_calls` in `GET /app/info`. See the
 [call guide](https://docs.gowaoss.dev/examples/voice-calls) for WebSocket setup.
-If your server still uses a cached v0.1.0 worker, follow the installation
-instructions below to select a signed v0.2.0 worker and restart.
+If your server pins an older version, follow the offline installation steps
+below to select the signed v0.2.1 worker and restart.
 
 On a native installation GOWA checks its local cache, downloads its pinned
 version when necessary and validates the target, SHA-256 and Ed25519 signature
@@ -62,8 +64,11 @@ extension, to obtain the signed manifest and detached signature filenames.
 Use the Linux target of the container when running Docker. Never bypass
 signature verification. Pin a previous compatible signed bundle to roll back.
 
-Verify `results.voip.available` in `GET /app/info`. Calls need direct relay
-access. Proxy-routed devices keep ordinary WhatsApp functionality.
+Check `results.voip.available` and `results.voip.version` in `GET /app/info`.
+Allow outbound UDP on ports 3478 and 3480 for direct relay access.
+On hosts that support `GET /call/status?details=true`, check `details.media`
+for the relay port, audio codec and packet counters.
+Proxy-routed devices keep ordinary WhatsApp functionality.
 Audio recording requires the agreement of everyone on the call.
 
 ## Verification
