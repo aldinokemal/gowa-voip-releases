@@ -5,11 +5,10 @@ modified hosts that implement the same protocol. No account registration,
 license key or activation server is required. The plugin uses the existing
 paired GOWA device and runs in the same container or on the same computer.
 
-Plugin v0.2.1 uses protocol **1**. It fixes a spike in CPU use when speech
-gives way to silence and reports media counters and call end reasons to
-compatible hosts. One-to-one video remains experimental. MLow is the
-default audio codec. The worker also supports negotiated Opus audio.
-Older hosts can keep using voice with the same protocol.
+Plugin v0.2.2 uses protocol **1**. It reports gaps in incoming audio and the
+reason the decoder last rejected a packet. Older hosts can keep using the
+same protocol. One-to-one video remains experimental. MLow is the default
+audio codec. The worker also supports negotiated Opus audio.
 Verify the [release files](https://github.com/aldinokemal/gowa-voip-releases/releases)
 with the Ed25519 public key below.
 
@@ -31,7 +30,7 @@ report the detection name and file hash to your antivirus vendor.
 ## Installation
 
 Enable `WHATSAPP_VOIP_ENABLED=true` and restart the REST server.
-The GOWA v10.11.1 Docker build includes the signed v0.2.1 plugin for Linux
+The GOWA v10.12.0 Docker build requires the signed v0.2.2 plugin for Linux
 amd64, arm64 and ARMv7 under `/opt/gowa-voip`, outside the storage volume.
 A clean container can start voice without a separate plugin download.
 For browser voice calls use gowa-ui v1.16.0 or later over HTTPS or localhost.
@@ -39,7 +38,7 @@ For video use gowa-ui v1.19.0 or later, a browser with H.264 WebCodecs support
 and a server reporting `results.video_calls` in `GET /app/info`. See the
 [call guide](https://docs.gowaoss.dev/examples/voice-calls) for WebSocket setup.
 If your server pins an older version, follow the offline installation steps
-below to select the signed v0.2.1 worker and restart.
+below to select the signed v0.2.2 worker and restart.
 
 On a native installation GOWA checks its local cache, downloads its pinned
 version when necessary and validates the target, SHA-256 and Ed25519 signature
@@ -68,6 +67,9 @@ Check `results.voip.available` and `results.voip.version` in `GET /app/info`.
 Allow outbound UDP on ports 3478 and 3480 for direct relay access.
 On hosts that support `GET /call/status?details=true`, check `details.media`
 for the relay port, audio codec and packet counters.
+With GOWA v10.12.0 and worker v0.2.2, look for `MissingAudio` and `DecodeError`
+in the server's `Voice call ended` log entry. These fields appear only in the
+log. Check `results.voip.version` for `0.2.2` if you still see empty values.
 Proxy-routed devices keep ordinary WhatsApp functionality.
 Audio recording requires the agreement of everyone on the call.
 
